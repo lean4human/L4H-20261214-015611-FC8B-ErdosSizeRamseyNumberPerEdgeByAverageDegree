@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "f4d6263faef01dd68707a78924d74c482852456d3744235468c4b75894f97a16",
       "source": {
-        "revision": "59d753861c6858c145e6d9ad0ea071cf4d5664f4",
+        "revision": "f76155ae7390260a8b451d03efc3fc025509ae69",
         "path": "README.md",
-        "sha256": "fa350886875391779bc5642641d287f436053e93e11dbb16e116e2e933d57933",
+        "sha256": "43b34e44bee1244f3f0369a965611186a31c899fbc8aa900b40962912d13adfe",
         "authors": [
           "Paul Erdős"
         ],
@@ -32,7 +32,7 @@
         },
         "zh": {
           "statement": "是否存在函数 $f:\\mathbb{R}\\to\\mathbb{R}$ 和实数阈值 $C_0$，使得当 $x\\to+\\infty$ 时 $f(x)/x\\to+\\infty$，且每个有 $n>0$ 个顶点、$e$ 条边并满足 $e/n\\ge C_0$ 的有限简单图 $G$ 都满足 $\\widehat r(G)>e\\,f(e/n)$\n？",
-          "title": "Erdős 第 911 题的边数 Ramsey 数比值与平均度",
+          "title": "Erdős 第 911 题中边数 Ramsey 数与边数之比随平均度的增长",
           "value": "此形式化把平均度增大时边数 Ramsey 数除以边数所得比值的超线性下界写成可证明或否证的命题，并明确同一个下界函数适用于所有达到密度阈值的有限简单图。"
         }
       }
