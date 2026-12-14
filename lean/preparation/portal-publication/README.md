@@ -29,11 +29,11 @@ Location: Some of my favourite problems which recently have been solved, printed
 
 Paul Erdős posed the question in the July 1981 addendum. The Formal Conjectures authors recorded an equivalent density-threshold formulation of the question.
 
-Previous manuscript commit: `fbe4be00d89eb2ffefa527ac7bbcbff0669faf79`
+Previous manuscript commit: `59d753861c6858c145e6d9ad0ea071cf4d5664f4`
 
 ## 中文题名
 
-Erdős 第 911 题的边数 Ramsey 数比值与平均度
+Erdős 第 911 题中边数 Ramsey 数与边数之比随平均度的增长
 
 ## 中文题面
 
