@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "极限的尾部可以限制在 x≥1。实函数在零及负半轴上的任意延拓不会改变尾部极限，原问的分母在这一尾部始终为正。",
+      "clause": "uniform-witness",
+      "conclusion": "增长要求是比值 f(x)/x 终将超过任意固定界。取到见证后，严格下界的乘积必须使用同一个 f。",
+      "definitions": "两个 atTop 分别作用在实数自变量和实数比值上。展开该 Tendsto，任给实数 M，充分大的所有实数 x 都满足 f(x)/x≥M。",
+      "dependencies": "Mathlib 提供实数上的除法、顺序滤子与 Tendsto。固定的 Formal Conjectures 第 47–51 行采用相同的极限。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/911.lean#L47",
+      "hypotheses": "原文要求 e/n 足够大。冻结稿把这种一致的最终条件写成实阈值，同时把原文的超线性极限写成对所选 f 的条件。",
+      "nonvacuity": "例如 f(x)=x² 满足所要求的极限。对图的严格下界仍需检验，且完全图的密度无上界，所以无法选一个阈值排除所有图。",
+      "quantifiers": "先选一个实函数 f，并在同一个存在量词的作用域内选取实阈值 C₀。全部图的全称量词位于两项见证之后，函数和阈值可以一起选，但不能随图变化。",
+      "scope_and_credit": "原问的存在性与超线性要求由 Paul Erdős 在印本第 78 页提出。Formal Conjectures 作者群另记下密度下阈值表述。https://users.renyi.hu/~p_erdos/1982-33.pdf#page=20 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/911.lean#L47",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 在计算图的密度条件之前由外层蕴含排除。d=C₀ 属于量词范围，改用严格的过阈条件可通过选取更高阈值给出等价命题。",
+      "clause": "graphs-and-density",
+      "conclusion": "对每张过阈值的图，供 f 使用的是该图自己的 d，乘数是该图自己的 e。统一的 C₀ 仅限定哪些图进入不等式。",
+      "definitions": "edgeSet.ncard 对有限无向边集计数，每条边计一次。d 在两项强制转换为实数后相除。握手公式给出平均度恰为 2d。",
+      "dependencies": "顶点重标号保持边数和普通子图包含关系。实数强制转换保留正的自然数顶点数，故可在 n>0 时把 Cn≤e 化为 C≤d。",
+      "hypotheses": "进入下界的条件为 n>0 与 d≥C₀。无环无重边来自 SimpleGraph，图可不连通并可含孤立顶点，也无逐子图密度条件。",
+      "nonvacuity": "K_n 的边数为 n(n−1)/2。当 n 为正时 d=(n−1)/2，故任意实阈值都有密度达到且超过它的有限简单图。",
+      "quantifiers": "对任意自然数 n 和任意 Fin n 上的简单图 G 施加后续条件。任意 n 顶点有限简单图均可按顶点双射重标号。",
+      "scope_and_credit": "直接按 e/n 取函数输入的是第 78 页原问。该页随后关于所有非空子图密度有上界的第二题有自己的量词。https://users.renyi.hu/~p_erdos/1982-33.pdf#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非空无边图 G 可在同样顶点数的无边宿主中嵌入，故其 size Ramsey 数为零。主问可提高阈值到正数以聚焦有边图。",
+      "clause": "minimum-host-edge-count",
+      "conclusion": "所得自然数是实现两色 Ramsey 性质所需的最小边数。量化中的 m 负责给宿主编号和大小，最小化对象由等式 H.edgeSet.ncard = k 确定。",
+      "definitions": "候选集的元素是 H.edgeSet.ncard。自然数上非空集合的下确界就是该集合的最小元，因此 sInf 给出最少宿主边数。",
+      "dependencies": "交叉核对了固定提交中 SimpleGraph.sizeRamsey 的定义。将其中两个目标参数都取为 G，只需重命名宿主和边数变量即可得到这段集合表达式。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/SizeRamsey.lean#L32",
+      "hypotheses": "允许宿主采用任意有限顶点数并按 Fin m 标号。单色复制条件对该宿主的所有染色成立时，其边数才进入候选集。",
+      "nonvacuity": "有限两色 Ramsey 定理保证有一个足够大的完全宿主，任意染色均出现单色 K_n。该 K_n 含任意 n 顶点简单图，因此候选集有元素。",
+      "quantifiers": "外层先固定 G。每个候选自然数 k 须有某个有限顶点数 m 和相应宿主 H，满足边数等于 k 与后续的全染色条件。",
+      "scope_and_credit": "Erdős 在印本第 70 页 §3 首段定义两色 r̂(G₁,G₂)。此处取其对角特例，符合第 78 页对单个 G 的记号。https://users.renyi.hu/~p_erdos/1982-33.pdf#page=12 https://users.renyi.hu/~p_erdos/1982-33.pdf#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "R 为空图或等于 H 分别给出全蓝和全红染色，两者都已包含在全称量化内。两种颜色都含副本时析取照样成立。",
+      "clause": "two-color-copies",
+      "conclusion": "任意颜色分割下，红类或蓝类中至少有 G 的一个副本。两处 IsContained 都使用 G，恰为原问的两色对角条件。",
+      "definitions": "R≤H 表示红边是宿主边的子集，H∖R 收集其余蓝边。IsContained 由 Copy 的非空性定义，对应普通子图同构，允许像上的额外边。",
+      "dependencies": "Mathlib 的 Copy 文档明确说明普通子图包含。固定上游定义也以 R≤H 及 H∖R 表示同一种二分。https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/SimpleGraph/Copy.lean#L233 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/SizeRamsey.lean#L32",
+      "hypotheses": "红蓝颜色类共用完整宿主顶点集，颜色只分配给边。副本的顶点映射须单射，原图中的孤立点也占据不同的宿主顶点。",
+      "nonvacuity": "任意宿主至少有全红染色可供检验。完全宿主的 Ramsey 存在性又保证确有宿主满足这项全称要求。",
+      "quantifiers": "对同一个 H 枚举全部满足 R≤H 的红色子图。存在单色副本的要求在每一次染色下判断，出现副本的颜色和位置可依染色而变。",
+      "scope_and_credit": "颜色语义来自印本第 70 页 §3 首段中任意两色边染色的定义，冻结目标把两种颜色要求的图都取为 G。https://users.renyi.hu/~p_erdos/1982-33.pdf#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号违反严格下界。要否证整个命题，对每个满足极限的候选 f 以及每个实阈值，都必须有一个过阈图满足 r̂(G)≤e f(d)。",
+      "clause": "strict-inequality",
+      "conclusion": "Lean 的 e·f(d)<r̂(G) 与印本的 r̂(G)>e f(e/n) 方向一致，严格性与函数求值的位置均保留。",
+      "definitions": "比较发生在实数中，边数和最小宿主边数都由自然数转入实数。对过正阈值的图有 e>0，可将原式等价地读作 r̂(G)/e>f(d)。",
+      "dependencies": "冻结式与固定表述的等价性使用 n>0、e≥0、实数乘法交换和尾部下确界的顺序性质。取固定表述的 C=d 得到原式。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/911.lean#L47",
+      "hypotheses": "不等式在 n>0、d≥C₀ 时应用，f 的极限另由外层保证。比较原式本身无需除以 e，解释中文题名中的每边比值时可把阈值提高到 1。",
+      "nonvacuity": "任意高密度可由完全图实现。若存在一族密度趋于正无穷的图且 r̂(G)/(e d) 有统一有限上界，则任何候选比值 f(d)/d 最终超过该上界。",
+      "quantifiers": "严格不等式位于全称图量词的内部，前面固定了同一个 f 和 C₀。每张图的 e 与 d 随图改变，函数取值通过 d 决定。",
+      "scope_and_credit": "严格下界记录的是 Erdős 第 911 题。已核的路径、圈、树及加权单色团结果各有独立对象，固定 Lean 声明的证明体为 sorry。https://users.renyi.hu/~p_erdos/1982-33.pdf#page=12 https://users.renyi.hu/~p_erdos/1982-33.pdf#page=20 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/911.lean#L47",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "08cca78ad8046aa32c6a7edcee429b122bd4d505ad92b301841671593fd41e8b",
+  "repository": "lean4human/L4H-20261214-015611-FC8B-ErdosSizeRamseyNumberPerEdgeByAverageDegree",
+  "reviewer_operation": "site-review-z5T_BvYa_zx4gb-LsA6QAJbDAnCCisOv70YsjuvZ_dg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐页核读固定印本第 70 页 §3 首段、印本第 77 页末的附记日期和第 78 页第一道新题。原问只询问存在性，冻结稿与 Lean 保存一个统一函数、一个统一阈值、正无穷方向的超线性极限、所有过阈有限简单图和严格下界。宿主的最小边数按两色对角条件完整刻画。证明命题给出肯定答案，证明同一命题的否定给出否定答案。附记后两处问题和第 70 页的 Beck 结果有各自的对象与条件。索引及固定 Formal Conjectures 声明提供题目定位和等价表述。https://users.renyi.hu/~p_erdos/1982-33.pdf#page=12 https://users.renyi.hu/~p_erdos/1982-33.pdf#page=19 https://users.renyi.hu/~p_erdos/1982-33.pdf#page=20 https://www.erdosproblems.com/911 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/911.lean#L47",
+  "source_digest": "43b34e44bee1244f3f0369a965611186a31c899fbc8aa900b40962912d13adfe",
+  "target_id": "proposition"
+}
