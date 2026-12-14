@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f4d6263faef01dd68707a78924d74c482852456d3744235468c4b75894f97a16",
-      "source": {
-        "revision": "f76155ae7390260a8b451d03efc3fc025509ae69",
-        "path": "README.md",
-        "sha256": "43b34e44bee1244f3f0369a965611186a31c899fbc8aa900b40962912d13adfe",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some of my favourite problems which recently have been solved, printed page 78, July 1981 addendum, first new problem.",
-        "prior_credit": "Paul Erdős posed the question in the July 1981 addendum. The Formal Conjectures authors recorded an equivalent density-threshold formulation of the question."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a function $f:\\mathbb{R}\\to\\mathbb{R}$ with $f(x)/x\\to+\\infty$ as $x\\to+\\infty$, and a real threshold $C_0$, such that every finite simple graph $G$ with $n>0$ vertices and $e$ edges satisfying $e/n\\ge C_0$ satisfies $\\widehat r(G)> e\\,f(e/n)$\n?",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 911 题中边数 Ramsey 数与边数之比随平均度的增长",
           "value": "此形式化把平均度增大时边数 Ramsey 数除以边数所得比值的超线性下界写成可证明或否证的命题，并明确同一个下界函数适用于所有达到密度阈值的有限简单图。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n>0 确保实数商的分母为正。阈值可提高到 1，使每边比值在适用范围内有意义。d=C₀ 进入条件，结论取等时失败，红边图可为空或为整个宿主。",
+        "correspondence": {
+          "conclusion": "在上述范围中，最小合格宿主边数严格大于 e 乘以 f 在该图实际密度处的值。按实数比较，交换左右两侧后正是目标中的严格小于。",
+          "correspondence": "上游对每个足够大的 C 使用 Cn≤e 与 g(C)。令 C=d 得到冻结式。反向在足够大的正 C 定义 g(C)=inf{f(t)∣t≥C}，并在较小值任意延拓。尾集非空且由 f(t)≥t 有下界。任给 A>0，充分大的 C 使 t≥C 时 f(t)≥At≥AC，故 g(C)/C 趋于正无穷。由 d≥C 得 g(C)≤f(d)，乘以非负 e 后保留原式给出的严格下界。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/911.lean#L47 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/SizeRamsey.lean#L32",
+          "definitions": "图的边数 e 为无向边集基数，密度 d 为实数商 e/n，平均度为 2d。两色对角边数 Ramsey 数通过遍历有限宿主和其中的全部红边子集选取最小合格边数。单色副本按普通子图同构判定。",
+          "hypotheses": "对所有图共用一个实函数和一个实阈值。每张图有限、简单、顶点数为正并达到密度下界。没有连通性、正则性、最大度或所有子图密度的附加条件。",
+          "reviewer": "site-review-z5T_BvYa_zx4gb-LsA6QAJbDAnCCisOv70YsjuvZ_dg",
+          "scope": "印本第 78 页的首道新题是这里的完整原问。同页第二道新题涉及所有子图密度受同一常数限制时的线性 Ramsey 上界，其式（1）计普通 Ramsey 顶点数，式（2）计 size Ramsey 边数。Rödl 所证式（3）和三色反例涉及加权单色团。第 70 页 Beck 的路径与圈结果及树的扩展也各有其适用图类。https://users.renyi.hu/~p_erdos/1982-33.pdf#page=20 https://users.renyi.hu/~p_erdos/1982-33.pdf#page=12",
+          "source_statement": "Paul Erdős 在 1982 年印本第 78 页的 1981 年 7 月附记首道新题问，能否用一个 f 在 e/n 足够大时保证 r̂(G)>e f(e/n)，其中 f(x)/x 在 x 趋于正无穷时趋于正无穷。定义见同版印本第 70 页 §3 首段。https://users.renyi.hu/~p_erdos/1982-33.pdf#page=20 https://users.renyi.hu/~p_erdos/1982-33.pdf#page=19 https://users.renyi.hu/~p_erdos/1982-33.pdf#page=12"
+        },
+        "dependencies": "Lean 文本仅导入 Mathlib。数学解释用图副本、实数的 atTop 极限、自然数下确界以及有限两色 Ramsey 定理。固定上游声明及其定义为独立对照材料。https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/SimpleGraph/Copy.lean#L233 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/SizeRamsey.lean#L32",
+        "domains": "函数、自变量、实密度及阈值都在实数域。顶点数、边数及取最小值的候选都在自然数域。Fin 标号覆盖任意有限简单图并保留边数和子图关系。",
+        "evidence": {
+          "audit_sha256": "90390bd071d11cc146af229c55fd0ab901bfb8b51fc7c3934ec3905811d1d861",
+          "owner_pull_request": 1,
+          "proposal_sha256": "08cca78ad8046aa32c6a7edcee429b122bd4d505ad92b301841671593fd41e8b"
+        },
+        "nonvacuity": "完全图 K_n 的实际密度为 (n−1)/2，任意实阈值均有过阈图。固定 G 后，有限 Ramsey 定理提供合格的完全宿主以保证自然数候选集非空。",
+        "preparer": "site-publication-f76155ae7390260a8b451d03efc3fc025509ae69",
+        "reviewer": "site-review-z5T_BvYa_zx4gb-LsA6QAJbDAnCCisOv70YsjuvZ_dg",
+        "source_sha256": "43b34e44bee1244f3f0369a965611186a31c899fbc8aa900b40962912d13adfe",
+        "target_digest": "f4d6263faef01dd68707a78924d74c482852456d3744235468c4b75894f97a16"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some of my favourite problems which recently have been solved, printed page 78, July 1981 addendum, first new problem.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question in the July 1981 addendum. The Formal Conjectures authors recorded an equivalent density-threshold formulation of the question.",
+        "revision": "f76155ae7390260a8b451d03efc3fc025509ae69",
+        "sha256": "43b34e44bee1244f3f0369a965611186a31c899fbc8aa900b40962912d13adfe"
+      },
+      "state": "ready",
+      "target_digest": "f4d6263faef01dd68707a78924d74c482852456d3744235468c4b75894f97a16"
     }
   }
 }
