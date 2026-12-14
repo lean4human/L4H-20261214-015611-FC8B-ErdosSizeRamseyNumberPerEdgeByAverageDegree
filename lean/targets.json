@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-015611-FC8B-ErdosSizeRamseyNumberPerEdgeByAverageDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f4d6263faef01dd68707a78924d74c482852456d3744235468c4b75894f97a16",
+      "source": {
+        "revision": "fbe4be00d89eb2ffefa527ac7bbcbff0669faf79",
+        "path": "README.md",
+        "sha256": "0b254741ef575a6a59d6c2c01e70e37f30625d7fe341445a7f90e81bd52294cc",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some of my favourite problems which recently have been solved, printed page 78, July 1981 addendum, first new problem.",
+        "prior_credit": "Paul Erdős posed the question in the July 1981 addendum. The Formal Conjectures authors recorded an equivalent density-threshold formulation of the question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a function $f:\\mathbb{R}\\to\\mathbb{R}$ with $f(x)/x\\to+\\infty$ as $x\\to+\\infty$, and a real threshold $C_0$, such that every finite simple graph $G$ with $n>0$ vertices and $e$ edges satisfying $e/n\\ge C_0$ satisfies $\\widehat r(G)> e\\,f(e/n)$\n?",
+          "title": "Erdős Problem 911 on the size Ramsey number per edge and average degree",
+          "value": "Formalizing this question makes precise the proposed superlinear lower bound for the size Ramsey number per edge as average degree increases, with one bound for every sufficiently dense finite simple graph."
+        },
+        "zh": {
+          "statement": "是否存在函数 $f:\\mathbb{R}\\to\\mathbb{R}$ 和实数阈值 $C_0$，使得当 $x\\to+\\infty$ 时 $f(x)/x\\to+\\infty$，且每个有 $n>0$ 个顶点、$e$ 条边并满足 $e/n\\ge C_0$ 的有限简单图 $G$ 都满足 $\\widehat r(G)>e\\,f(e/n)$\n？",
+          "title": "Erdős 第 911 题的边数 Ramsey 数比值与平均度",
+          "value": "此形式化把平均度增大时边数 Ramsey 数除以边数所得比值的超线性下界写成可证明或否证的命题，并明确同一个下界函数适用于所有达到密度阈值的有限简单图。"
+        }
+      }
+    }
+  }
 }
